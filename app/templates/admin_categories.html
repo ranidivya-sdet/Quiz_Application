@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+    <h1 class="mb-4">Manage Categories</h1>
+    <div class="mb-3">
+        <a href="{{ url_for('admin_new_category') }}" class="btn btn-primary">New Category</a>
+        <a href="{{ url_for('admin_panel') }}" class="btn btn-secondary">Back to Admin</a>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            {% if categories %}
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Description</th>
+                                <th>Time Limit</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for category in categories %}
+                                <tr>
+                                    <td>{{ category.name }}</td>
+                                    <td>{{ category.description or '—' }}</td>
+                                    <td>{{ category.time_limit }}s</td>
+                                    <td>{{ 'Active' if category.is_active else 'Inactive' }}</td>
+                                    <td>
+                                        <div class="d-flex gap-1">
+                                            <a href="{{ url_for('admin_edit_category', category_id=category.id) }}" class="btn btn-sm btn-outline-primary">Edit</a>
+                                            <form action="{{ url_for('admin_delete_category', category_id=category.id) }}" method="post" class="m-0">
+                                                <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('Delete this category?');">Delete</button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <p class="text-muted">No categories have been created yet.</p>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}

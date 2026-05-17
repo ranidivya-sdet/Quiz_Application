@@ -1,0 +1,212 @@
+/* static/css/style.css */
+
+/* Apply Google Font */
+body {
+  font-family: 'Poppins', sans-serif;
+  padding-top: 70px; /* Increased padding for fixed navbar */
+  padding-bottom: 80px; /* Increased padding for footer */
+  background: radial-gradient(circle at top left, rgba(113, 175, 255, 0.18), transparent 25%),
+              radial-gradient(circle at bottom right, rgba(92, 94, 255, 0.16), transparent 28%),
+              linear-gradient(180deg, #f8fbff 0%, #eef3ff 45%, #f6f8ff 100%);
+}
+
+.main-content {
+    margin-bottom: 80px; /* Ensure space above footer */
+    background: rgba(255, 255, 255, 0.92);
+    padding: 30px;
+    border-radius: 22px;
+    box-shadow: 0 20px 60px rgba(15, 23, 42, 0.08);
+}
+
+/* Navbar styling */
+.navbar {
+    /* Example gradient */
+     background-image: linear-gradient(to right, #0052D4, #4364F7, #6FB1FC);
+     box-shadow: 0 2px 4px rgba(0,0,0,0.1); /* Add shadow to navbar */
+}
+.navbar-brand {
+    font-weight: 600;
+    font-size: 1.4rem;
+}
+
+/* Footer styling */
+.footer {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    height: 60px;
+    line-height: 60px;
+    background-color: #e9ecef; /* Slightly darker grey */
+    border-top: 1px solid #dee2e6;
+    z-index: 10;
+}
+
+/* General Card Styling */
+.card {
+    border: none; /* Remove default border */
+    transition: transform 0.2s ease-in-out;
+    border-radius: 8px; /* More rounded corners */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05); /* Softer shadow */
+}
+.card:hover {
+     transform: translateY(-3px); /* Subtle lift effect on hover */
+}
+
+/* Login/Register Form Styling */
+.content-section {
+  background: #ffffff;
+  padding: 30px; /* Increased padding */
+  border-radius: 8px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+}
+.content-section legend {
+    font-weight: 600;
+    color: #495057;
+    border-bottom: 1px solid #dee2e6; /* Add line under legend */
+    padding-bottom: 0.5rem;
+}
+
+/* Dashboard Styling */
+.quiz-category-item {
+    font-size: 1.1rem;
+    transition: background-color 0.2s ease;
+    border: 1px solid #dee2e6; /* Add subtle border */
+    margin-bottom: -1px; /* Prevent double borders */
+}
+.quiz-category-item:first-child {
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+}
+.quiz-category-item:last-child {
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 8px;
+    margin-bottom: 0;
+}
+.quiz-category-item:hover {
+    background-color: #e9ecef; /* Highlight on hover */
+    z-index: 2; /* Bring item forward on hover */
+}
+.quiz-category-item .badge {
+    font-size: 0.8rem;
+    background-color: #0d6efd !important; /* Ensure consistent badge color */
+}
+.dashboard-scores-section h2 { /* Style for score section if added later */
+    color: #495057;
+}
+
+/* Quiz Page Styling */
+#quiz-timer {
+    font-weight: 600;
+    background-color: #fff3cd; /* Bootstrap warning background */
+    padding: 5px 15px;
+    border-radius: 5px;
+    color: #664d03 !important; /* Bootstrap warning text */
+    border: 1px solid #ffecb5;
+    font-size: 1.2rem;
+}
+#quiz-timer.text-danger { /* Style when nearing end */
+    background-color: #f8d7da;
+    color: #842029 !important;
+    border-color: #f5c2c7;
+}
+#quiz-timer.text-warning { /* Style for Times Up */
+     background-color: #fff3cd;
+     color: #664d03 !important;
+}
+
+
+.quiz-question-card .card-body {
+    /* Ensure padding if not default */
+    padding: 1.25rem;
+}
+
+.quiz-question-card .card-title {
+    margin-bottom: 1rem; /* Space below question text */
+    font-weight: 600; /* Make question text slightly bolder */
+    color: #343a40;
+}
+
+.quiz-question-card .form-check {
+    /* Add padding to the container of input+label */
+    padding: 0.75rem 1rem;
+    /* Add a border between options */
+    border-top: 1px solid #eee;
+    /* Add margin below each option */
+    margin-bottom: 0; /* Remove default bottom margin if any */
+    margin-left: 0; /* Reset bootstrap defaults if needed */
+    margin-right: 0;
+    transition: background-color 0.15s ease-in-out;
+    border-radius: 0.25rem; /* Optional: round corners slightly */
+}
+
+/* Remove top border for the first option */
+.quiz-question-card .card-body .form-check:first-of-type {
+    border-top: none;
+}
+
+/* Add hover effect */
+.quiz-question-card .form-check:hover {
+    background-color: #f8f9fa;
+}
+
+.quiz-question-card .form-check-input {
+    /* Remove default float/positioning if necessary */
+    float: none;
+    /* Add space to the right of the radio button */
+    margin-right: 0.75rem !important; /* Use !important if Bootstrap overrides */
+    /* Vertically align if needed (adjust '0.2em' as necessary) */
+    margin-top: 0.2em;
+    cursor: pointer;
+    /* Prevent the input from stretching if its container is flex */
+    flex-shrink: 0;
+}
+
+.quiz-question-card .form-check-label {
+    /* Allow label to take remaining space if needed, but default works fine */
+    /* display: inline-block; */ /* Default behavior */
+    cursor: pointer;
+}
+
+
+/* Results Page Styling */
+.results-page .card { /* Target cards only on results page */
+    margin-bottom: 1.5rem !important;
+}
+
+.card.border-success {
+    border-left: 5px solid #198754 !important;
+    border-right: none; border-top: none; border-bottom: none; /* Remove other borders */
+}
+.card.border-danger {
+     border-left: 5px solid #dc3545 !important;
+     border-right: none; border-top: none; border-bottom: none; /* Remove other borders */
+}
+
+.card-header.bg-success-subtle {
+   background-color: rgba(25, 135, 84, 0.1) !important;
+   font-weight: bold;
+   color: #0f5132;
+   border-bottom: none; /* Remove default border */
+}
+.card-header.bg-danger-subtle {
+    background-color: rgba(220, 53, 69, 0.08) !important;
+    font-weight: bold;
+    color: #842029;
+    border-bottom: none; /* Remove default border */
+}
+.results-page .card-text.text-success {
+    font-size: 1.05rem;
+    font-weight: 600; /* Make correct answer bold */
+}
+.results-page .card-title {
+    font-weight: 600; /* Make question text bold */
+    color: #343a40;
+    margin-bottom: 1rem;
+}
+.results-page .card-text {
+    color: #495057; /* Standard text color */
+}
+.results-page .card-text .text-muted { /* Dim the "Not answered" text */
+    font-style: italic;
+}

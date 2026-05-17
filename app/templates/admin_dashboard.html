@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block content %}
+    <h1 class="mb-4">Admin Dashboard</h1>
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <a href="{{ url_for('admin_categories') }}" class="text-decoration-none">
+                <div class="card text-white bg-primary mb-3 h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">Categories</h5>
+                        <p class="card-text display-6">{{ category_count }}</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-4">
+            <a href="{{ url_for('admin_questions') }}" class="text-decoration-none">
+                <div class="card text-white bg-success mb-3 h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">Questions</h5>
+                        <p class="card-text display-6">{{ question_count }}</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-4">
+            <a href="{{ url_for('admin_users') }}" class="text-decoration-none">
+                <div class="card text-white bg-info mb-3 h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">Users</h5>
+                        <p class="card-text display-6">{{ user_count }}</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <a href="{{ url_for('admin_categories') }}" class="btn btn-outline-primary me-2">Manage Categories</a>
+        <a href="{{ url_for('admin_questions') }}" class="btn btn-outline-secondary me-2">Manage Questions</a>
+        <a href="{{ url_for('admin_users') }}" class="btn btn-outline-info me-2">Manage Users</a>
+        <a href="{{ url_for('admin_import_questions') }}" class="btn btn-outline-success">Import Quiz Data</a>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <h4 class="card-title">Recent Quiz Attempts</h4>
+            {% if recent_scores %}
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>User</th>
+                                <th>Category</th>
+                                <th>Score</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for score in recent_scores %}
+                                <tr>
+                                    <td>{{ score.player.username }}</td>
+                                    <td>{{ score.category_name }}</td>
+                                    <td>{{ score.score }}/{{ score.total_questions }}</td>
+                                    <td>{{ score.timestamp.strftime('%Y-%m-%d %H:%M') }}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <p class="text-muted">No recent quiz activity yet.</p>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}

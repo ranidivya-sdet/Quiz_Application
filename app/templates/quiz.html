@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block content %}
+    {# Flex container for title and timer #}
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="mb-0">{{ category_name.replace('_', ' ') }} Quiz</h1>
+        {# Timer Display Area #}
+        <div id="quiz-timer" class="fs-3 fw-bold">00:00</div>
+    </div>
+
+    {% if questions %}
+    {# Form with ID for JS targeting #}
+    <form method="POST" action="{{ url_for('submit_quiz', category_name=category_name) }}" id="quiz-form">
+         <input type="hidden" name="question_ids" value="{{ question_ids|join(',') }}">
+
+        {% for question in questions %}
+        {# Card for each question #}
+        <div class="card mb-4 shadow-sm quiz-question-card">
+            <div class="card-header">
+                Question {{ loop.index }} of {{ questions|length }}
+            </div>
+            {# Card body with standard padding #}
+            <div class="card-body">
+                {# Question Text with bottom margin #}
+                <h5 class="card-title mb-3">{{ question.text }}</h5>
+
+                {# Options - minimal classes, styled via CSS #}
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="q_{{ question.id }}" id="q{{ question.id }}_a" value="a" required>
+                    <label class="form-check-label" for="q{{ question.id }}_a">
+                        {{ question.option_a }}
+                    </label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="q_{{ question.id }}" id="q{{ question.id }}_b" value="b">
+                    <label class="form-check-label" for="q{{ question.id }}_b">
+                        {{ question.option_b }}
+                    </label>
+                </div>
+                 <div class="form-check">
+                    <input class="form-check-input" type="radio" name="q_{{ question.id }}" id="q{{ question.id }}_c" value="c">
+                    <label class="form-check-label" for="q{{ question.id }}_c">
+                        {{ question.option_c }}
+                    </label>
+                </div>
+                 <div class="form-check">
+                    <input class="form-check-input" type="radio" name="q_{{ question.id }}" id="q{{ question.id }}_d" value="d">
+                    <label class="form-check-label" for="q{{ question.id }}_d">
+                        {{ question.option_d }}
+                    </label>
+                </div>
+            </div> {# End card-body #}
+        </div> {# End card #}
+        {% endfor %}
+
+        {# Submit Button #}
+        <button type="submit" class="btn btn-success btn-lg shadow">Submit Answers</button>
+    </form>
+    {% else %}
+        {# Message shown if no questions are found for the category #}
+        <div class="alert alert-warning" role="alert">
+           Sorry, no questions found for this category yet!
+        </div>
+        <a href="{{ url_for('dashboard') }}" class="btn btn-primary">Back to Dashboard</a>
+    {% endif %} {# End if questions #}
+
+{% endblock content %}

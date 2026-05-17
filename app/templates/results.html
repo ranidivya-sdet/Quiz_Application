@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+    <h1 class="mb-4">{{ category_name.replace('_', ' ') }} Quiz Results</h1>
+
+    <div class="alert alert-info" role="alert">
+        <h2>Your Score: {{ score }} / {{ total_questions }}</h2>
+    </div>
+
+    <hr>
+    <h3 class="mb-3">Review Your Answers:</h3>
+
+    {% for result in results_data %}
+    <div class="card mb-3 {% if result.is_correct %}border-success{% else %}border-danger{% endif %}">
+        <div class="card-header {% if result.is_correct %}bg-success-subtle{% else %}bg-danger-subtle{% endif %}">
+            Question {{ loop.index }} {% if result.is_correct %}(Correct){% else %}(Incorrect){% endif %}
+        </div>
+        <div class="card-body">
+            <h5 class="card-title">{{ result.question.text }}</h5>
+            <p class="card-text">Your answer:
+                {% if result.user_answer == 'a' %} {{ result.question.option_a }}
+                {% elif result.user_answer == 'b' %} {{ result.question.option_b }}
+                {% elif result.user_answer == 'c' %} {{ result.question.option_c }}
+                {% elif result.user_answer == 'd' %} {{ result.question.option_d }}
+                {% else %} <span class="text-muted">Not answered</span>
+                {% endif %}
+            </p>
+            {% if not result.is_correct %}
+            <p class="card-text text-success fw-bold">Correct answer:
+                {% if result.question.correct_answer == 'a' %} {{ result.question.option_a }}
+                {% elif result.question.correct_answer == 'b' %} {{ result.question.option_b }}
+                {% elif result.question.correct_answer == 'c' %} {{ result.question.option_c }}
+                {% elif result.question.correct_answer == 'd' %} {{ result.question.option_d }}
+                {% endif %}
+            </p>
+            {% endif %}
+        </div>
+    </div>
+    {% endfor %}
+
+    <a href="{{ url_for('dashboard') }}" class="btn btn-primary mt-3">Back to Dashboard</a>
+
+{% endblock content %}
